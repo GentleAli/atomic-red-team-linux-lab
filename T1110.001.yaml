@@ -1,0 +1,16 @@
+attack_technique: T1110.001
+display_name: 'Brute Force: Password Guessing'
+atomic_tests:
+- name: SSH Password Guessing Simulation (Linux)
+  auto_generated_guid: 94f3b812-3c1a-498e-b811-7d4a9e210c44
+  description: Simulates rapid failed SSH authentication attempts against localhost to validate SIEM detection rules.
+  supported_platforms:
+  - linux
+  executor:
+    command: |
+      for u in root admin test guest; do
+        ssh -o BatchMode=yes -o ConnectTimeout=2 -o StrictHostKeyChecking=no ${u}@127.0.0.1 2>/dev/null || true
+      done
+    cleanup_command: |
+      echo "[+] SSH brute-force simulation artifacts cleaned."
+    name: sh
